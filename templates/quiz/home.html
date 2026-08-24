@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .hero {
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 15px;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 850px;
+        text-align: center;
+    }
+
+    .hero-icon {
+        font-size: 70px;
+        margin-bottom: 15px;
+    }
+
+    .hero h1 {
+        margin: 0;
+        font-size: 58px;
+        letter-spacing: 1px;
+        color: white;
+    }
+
+    .hero h1 span {
+        color: #e8f2d8;
+    }
+
+    .hero-text {
+        max-width: 600px;
+        margin: 20px auto 35px;
+        font-size: 18px;
+        line-height: 1.7;
+        color: #f1f5ea;
+    }
+
+    .quiz-info {
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        margin-bottom: 38px;
+    }
+
+    .info-box {
+        min-width: 145px;
+        padding: 18px 20px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 15px;
+        backdrop-filter: blur(5px);
+    }
+
+    .info-icon {
+        font-size: 25px;
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .info-title {
+        font-size: 14px;
+        font-weight: bold;
+        color: #e8f2d8;
+    }
+
+    .start-button {
+        display: inline-block;
+        padding: 16px 40px;
+        background: white;
+        color: #3f5128;
+        border-radius: 30px;
+        text-decoration: none;
+        font-size: 17px;
+        font-weight: bold;
+        transition: 0.25s ease;
+    }
+
+    .start-button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .small-text {
+        margin-top: 20px;
+        font-size: 13px;
+        color: #e0e8d4;
+    }
+
+    @media (max-width: 600px) {
+
+        .hero {
+            min-height: 65vh;
+        }
+
+        .hero-icon {
+            font-size: 55px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+        }
+
+        .hero-text {
+            font-size: 15px;
+        }
+
+        .info-box {
+            min-width: 120px;
+        }
+
+        .start-button {
+            width: 85%;
+        }
+    }
+</style>
+
+
+<div class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-icon">
+            🎮
+        </div>
+
+        <h1>
+            Welcome to <span>FunQuiz</span>
+        </h1>
+
+        <p class="hero-text">
+            Think fast. Choose wisely. Have fun!
+            Test your knowledge with exciting quizzes
+            and see how high you can score.
+        </p>
+
+
+        <div class="quiz-info">
+
+            <div class="info-box">
+                <span class="info-icon">🎬</span>
+                <span class="info-title">Movies</span>
+            </div>
+
+            <div class="info-box">
+                <span class="info-icon">🎵</span>
+                <span class="info-title">Music</span>
+            </div>
+
+            <div class="info-box">
+                <span class="info-icon">🏆</span>
+                <span class="info-title">Score Points</span>
+            </div>
+
+        </div>
+
+
+        <a href="{% url 'categories' %}" class="start-button">
+            Start Quiz 🚀
+        </a>
+
+        <p class="small-text">
+            Ready for the challenge?
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

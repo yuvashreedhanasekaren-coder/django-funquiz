@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .category-card {
+        max-width: 650px;
+        margin: 30px auto;
+        padding: 40px 30px;
+        background: rgba(255, 255, 255, 0.96);
+        color: #333;
+        border-radius: 20px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .category-title {
+        margin-bottom: 10px;
+        color: #3f5128;
+        font-size: 30px;
+    }
+
+    .category-subtitle {
+        margin-bottom: 30px;
+        color: #666;
+        font-size: 16px;
+    }
+
+    .category-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+
+    .category-link {
+        text-decoration: none;
+    }
+
+    .category-button {
+        width: 100%;
+        margin: 0;
+        padding: 18px;
+        border: 2px solid #dce4d3;
+        border-radius: 14px;
+        background: #f5f7f2;
+        color: #3f5128;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .category-button:hover {
+        background: #839f55;
+        color: white;
+        border-color: #839f55;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    @media (max-width: 600px) {
+
+        .category-card {
+            padding: 30px 20px;
+        }
+
+        .category-title {
+            font-size: 25px;
+        }
+
+        .category-list {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+
+<div class="category-card">
+
+    <h2 class="category-title">
+        🎯 Select Category
+    </h2>
+
+    <p class="category-subtitle">
+        Choose a category and test your knowledge!
+    </p>
+
+    <div class="category-list">
+
+        {% for category in categories %}
+
+            <a class="category-link"
+               href="{% url 'quiz_page' category.id %}">
+
+                <button class="category-button">
+                    🎮 {{ category.name }}
+                </button>
+
+            </a>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

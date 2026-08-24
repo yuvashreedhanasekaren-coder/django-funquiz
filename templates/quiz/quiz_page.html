@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .quiz-card {
+        max-width: 700px;
+        margin: 20px auto;
+        padding: 35px;
+        background: rgba(255, 255, 255, 0.96);
+        color: #333;
+        border-radius: 20px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .quiz-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e5e5e5;
+    }
+
+    .category {
+        color: #5f763d;
+        font-weight: bold;
+        font-size: 18px;
+    }
+
+    .progress {
+        background: #eef2e8;
+        color: #5f763d;
+        padding: 8px 14px;
+        border-radius: 20px;
+        font-weight: bold;
+    }
+
+    .score {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 8px 16px;
+        background: #839f55;
+        color: white;
+        border-radius: 20px;
+        font-weight: bold;
+    }
+
+    .question {
+        font-size: 24px;
+        line-height: 1.5;
+        margin: 20px 0 30px;
+    }
+
+    .answers {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .answer-btn {
+        width: 100%;
+        padding: 16px;
+        margin: 0;
+        background: #f5f7f2;
+        color: #333;
+        border: 2px solid #dce4d3;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .answer-btn:hover {
+        background: #839f55;
+        color: white;
+        border-color: #839f55;
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: 600px) {
+
+        .quiz-card {
+            padding: 25px 18px;
+        }
+
+        .quiz-header {
+            flex-direction: column;
+        }
+
+        .question {
+            font-size: 20px;
+        }
+
+        .answers {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+
+<div class="quiz-card">
+
+    <div class="quiz-header">
+
+        <div class="category">
+            🎯 {{ category.name }}
+        </div>
+
+        <div class="progress">
+            Question {{ count }} / {{ total }}
+        </div>
+
+    </div>
+
+    <div class="score">
+        ⭐ Score: {{ score }}
+    </div>
+
+    <h2 class="question">
+        {{ question.question_text }}
+    </h2>
+
+
+    <form method="post" id="quizForm">
+
+        {% csrf_token %}
+
+        <div class="answers">
+
+            <button class="answer-btn"
+                    name="answer"
+                    value="{{ question.option1 }}">
+                {{ question.option1 }}
+            </button>
+
+            <button class="answer-btn"
+                    name="answer"
+                    value="{{ question.option2 }}">
+                {{ question.option2 }}
+            </button>
+
+            <button class="answer-btn"
+                    name="answer"
+                    value="{{ question.option3 }}">
+                {{ question.option3 }}
+            </button>
+
+            <button class="answer-btn"
+                    name="answer"
+                    value="{{ question.option4 }}">
+                {{ question.option4 }}
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
